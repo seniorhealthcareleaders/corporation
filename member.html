@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>회원 로그인 | 시니어헬스케어리더스</title>
+<meta name="description" content="시니어헬스케어리더스는 시니어 운동재활과 인지재활의 연구·교육을 지원하는 스포츠의학 전문가 비영리 법인단체입니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="시니어헬스케어리더스">
+<meta property="og:title" content="회원 로그인 | 시니어헬스케어리더스">
+<meta property="og:description" content="시니어헬스케어리더스는 시니어 운동재활과 인지재활의 연구·교육을 지원하는 스포츠의학 전문가 비영리 법인단체입니다.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="member">
+<a class="sr" href="#main">본문 바로가기</a>
+<header class="gnav" id="gnav"></header>
+<main id="main">
+<div class="phead"><div class="wrap"><span class="label">Members</span><h1>회원 로그인</h1><p class="sub">리더스 메뉴는 회원만 볼 수 있습니다. 아이디는 휴대폰 번호, 비밀번호는 생년월일 6자리입니다.</p></div></div>
+<section>
+  <div class="wrap req-wrap">
+    <div>
+      <div class="mtab" role="tablist"><button type="button" role="tab" data-t="login" aria-selected="true">로그인</button><button type="button" role="tab" data-t="join">회원가입 신청</button></div>
+      <div id="pane-login">
+        <form class="form" id="mem-form" novalidate>
+          <div class="field"><label for="m-uid">아이디 (휴대폰 번호)</label><input id="m-uid" name="uid" type="tel" inputmode="tel" autocomplete="username" placeholder="010-1234-5678" aria-describedby="e-uid"><p class="ferr" id="e-uid" aria-live="polite"></p></div>
+          <div class="field"><label for="m-upw">비밀번호 (생년월일 6자리)</label><input id="m-upw" name="upw" type="password" inputmode="numeric" autocomplete="current-password" placeholder="예: 920319" aria-describedby="e-upw"><p class="ferr" id="e-upw" aria-live="polite"></p></div>
+          <button class="btn" type="submit">로그인</button>
+          <p class="mem-msg" id="mem-msg" hidden role="alert"></p>
+        </form>
+      </div>
+      <div id="pane-join" hidden>
+        <form class="form" id="join-form" novalidate>
+          <div class="field"><label for="j-sid">학번<span class="req">*</span></label><input id="j-sid" name="sid" inputmode="numeric" autocomplete="off" placeholder="숫자만 입력" aria-describedby="e-sid"><p class="ferr" id="e-sid" aria-live="polite"></p></div>
+          <div class="field"><label for="j-name">이름<span class="req">*</span></label><input id="j-name" name="jname" autocomplete="name" placeholder="예: 홍길동" aria-describedby="e-jname"><p class="ferr" id="e-jname" aria-live="polite"></p></div>
+          <div class="field"><label for="j-phone">휴대폰 번호<span class="req">*</span></label><input id="j-phone" name="jphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-1234-5678" aria-describedby="e-jphone"><p class="ferr" id="e-jphone" aria-live="polite"></p></div>
+          <label class="agree"><input type="checkbox" name="agree"><span>회원 등록을 위해 학번, 이름, 휴대폰 번호를 이용하는 데 동의합니다.</span></label>
+          <p class="ferr" id="e-agree" aria-live="polite" style="margin:-16px 0 16px"></p>
+          <button class="btn" type="submit">가입 신청서 작성</button>
+        </form>
+        <div class="done" id="join-done" hidden aria-live="polite"><p class="msg"></p><pre></pre><a class="btn" href="tel:0629587598">전화로 전달하기</a></div>
+      </div>
+      <div class="mem-in" id="mem-in" hidden>
+        <p class="label">로그인 완료</p>
+        <h2><span id="mem-name"></span> 회원님, 환영합니다.</h2>
+        <p>이제 리더스 메뉴(채용정보, 교육자료, 스포츠마사지, SEPA)를 볼 수 있습니다. 이 기기에서는 로그아웃 전까지 로그인이 유지됩니다.</p>
+        <div class="acts"><a class="btn" id="mem-go" href="materials.html">교육자료 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button type="button" class="btn line" id="mem-out">로그아웃</button></div>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="steps"><h3>이용 안내</h3><ol><li>아이디는 가입하신 휴대폰 번호입니다</li><li>비밀번호는 생년월일 6자리입니다 (예: 1992년 3월 19일생은 920319)</li><li>새로 가입하려면 회원가입 신청서를 작성해 관리자에게 전달해 주세요</li><li>로그인하면 리더스 메뉴(채용정보, 교육자료, 스포츠마사지, SEPA)를 볼 수 있습니다</li></ol></div>
+      <a class="call" href="tel:0629587598"><span>로그인이 안 될 때</span><b>062-958-7598</b><small>평일 오전 9시 ~ 오후 6시</small></a>
+    </aside>
+  </div>
+</section>
+
+</main>
+<footer class="gfoot" id="gfoot"></footer>
+<script src="assets/data.js"></script>
+<script src="assets/secure.js"></script>
+<script src="assets/auth.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
