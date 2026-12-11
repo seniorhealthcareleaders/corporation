@@ -40,6 +40,20 @@ window.SHL = {
     { id: "chronic", icon: "heart", t: "만성질환 예방 및 관리", d: "고혈압, 당뇨, 심혈관 질환을 예방하는 운동과 식습관, 생활 전략을 교육합니다." },
   ],
 
+  /* 파트너스 (로고: assets/img/partners/) */
+  partners: [
+    { img: "ghu-univ.png", name: "광주보건대학교" },
+    { img: "harmony.png", name: "하모니에듀" },
+    { img: "rami.png", name: "라미필라테스" },
+    { img: "allround.png", name: "올라운드휘트니스" },
+    { img: "12round.png", name: "12ROUND" },
+    { img: "ghu-publishing.png", name: "GHU Publishing" },
+    { img: "nmslab.png", name: "NMS Lab" },
+    { img: "nms-physical.png", name: "NMS피지컬케어센터" },
+    { img: "senior-ex.png", name: "광주보건대학교 시니어운동처방학과" },
+    { img: "shl.png", name: "시니어헬스케어리더스" },
+  ],
+
   news: [
     { date: "2026.01.03", t: "2025년도 12월호 한국연구재단 등재 학술지 발행" },
     { date: "2026.01.03", t: "2025년도 09월호 한국연구재단 등재 학술지 발행" },

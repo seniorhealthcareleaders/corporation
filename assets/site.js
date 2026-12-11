@@ -103,6 +103,9 @@
       const lim = +el.dataset.limit || S.news.length;
       el.innerHTML = S.news.slice(0, lim).map((n) => `<li><time>${esc(n.date)}</time><span>${esc(n.t)}</span></li>`).join("") || `<li><span>새 소식이 곧 올라옵니다.</span></li>`;
     },
+    partners(el) {
+      el.innerHTML = S.partners.map((p) => `<li><span class="pl"><img src="assets/img/partners/${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"></span><b>${esc(p.name)}</b></li>`).join("");
+    },
     leaders(el) {
       const desc = { jobs: "회원 대상 강사·채용 공고", materials: "교육 영상과 교안(PPT) 내려받기", massage: "근육별 마사지 영상과 교안", sepa: "SEPA 과정 자료" };
       el.innerHTML = LEADERS.map(([h, t, k]) => `<li><a href="${h}"><span class="lk">${ic("lock")}</span><b>${t}</b><small>${desc[k]}</small><i>${ic("arrow")}</i></a></li>`).join("");
