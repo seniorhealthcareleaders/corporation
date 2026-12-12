@@ -1,0 +1,15 @@
+{
+  "massage": [
+    { "id": "fcu", "name": "자쪽손목굽힘근", "area": "팔", "video": "", "src": "" },
+    { "id": "fcr", "name": "손목굽힘근", "area": "팔", "video": "", "src": "" },
+    { "id": "ecrb", "name": "짧은노쪽손목폄근", "area": "팔", "video": "", "src": "" },
+    { "id": "uptrap", "name": "위등세모근", "area": "목·어깨", "video": "", "src": "" },
+    { "id": "tfl", "name": "넙다리근막긴장근", "area": "다리", "video": "", "src": "" },
+    { "id": "ta", "name": "앞정강근", "area": "다리", "video": "", "src": "" },
+    { "id": "subscap", "name": "어깨밑근", "area": "목·어깨", "video": "", "src": "" },
+    { "id": "ql", "name": "허리네모근", "area": "몸통", "video": "", "src": "" }
+  ],
+  "materials": [],
+  "sepa": [],
+  "jobs": []
+}
