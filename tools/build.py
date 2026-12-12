@@ -155,7 +155,7 @@ def gated(fn, key, title, en, sub):
 gated("jobs.html", "jobs", "채용정보", "Leaders · Jobs", "회원을 대상으로 한 강사·채용 공고를 안내합니다.")
 gated("materials.html", "materials", "교육자료", "Leaders · Materials", "교육에서 쓰는 영상과 교안(PPT)을 보고 내려받을 수 있습니다.")
 gated("massage.html", "massage", "스포츠마사지", "Leaders · Sports Massage", "근육을 누르면 위치 그림과 함께 마사지 영상, 교안을 볼 수 있습니다.")
-gated("sepa.html", "sepa", "SEPA", "Leaders · SEPA", "SEPA 과정 자료를 모았습니다.")
+gated("sepa.html", "sepa", "SEPA", "Leaders · SEPA", "시니어운동처방학과 동문회(SEPA)의 설립 목적, 조직, 회칙을 안내합니다.")
 
 page("partners.html", "partners", "파트너스", ph("Partners","파트너스","여러 공식 파트너와 함께 앞으로 나아가고 있습니다.") + """
 <section><div class="wrap"><div class="head rv"><div><span class="label">협력기관</span><h2 class="h2">함께하는 기관</h2></div></div><ul class="plogos rv" data-render="partners"></ul><p class="note rv" style="margin-top:32px">협력 문의: 062-958-7598</p></div></section>

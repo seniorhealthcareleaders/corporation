@@ -10,19 +10,20 @@ base = os.path.dirname(os.path.abspath(content_json))
 vault = os.path.join(site, "assets", "vault")
 shutil.rmtree(vault, ignore_errors=True); os.makedirs(vault)
 nfiles = 0
-def seal(item):
+def seal_one(src):
     global nfiles
-    src = item.pop("src", "")
-    if not src: return
     path = os.path.join(base, src)
     raw = open(path, "rb").read()
     iv = secrets.token_bytes(12)
     name = secrets.token_hex(10) + ".bin"
     open(os.path.join(vault, name), "wb").write(iv + AESGCM(K).encrypt(iv, raw, None))
-    item["vault"] = "assets/vault/" + name
-    item["name"] = os.path.basename(src)
-    item["size"] = len(raw)
     nfiles += 1
+    return {"vault": "assets/vault/" + name, "name": os.path.basename(src), "size": len(raw)}
+def seal(item):
+    src = item.pop("src", "")
+    if src: item.update(seal_one(src))
+    srcs = item.pop("files", [])
+    if srcs: item["files"] = [seal_one(x) for x in srcs]
 for key in ("massage", "materials", "sepa", "jobs"):
     for it in data.get(key, []): seal(it)
 iv = secrets.token_bytes(12)

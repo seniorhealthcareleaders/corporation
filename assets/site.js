@@ -107,7 +107,7 @@
       el.innerHTML = S.partners.map((p) => `<li><span class="pl"><img src="assets/img/partners/${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"></span><b>${esc(p.name)}</b></li>`).join("");
     },
     leaders(el) {
-      const desc = { jobs: "회원 대상 강사·채용 공고", materials: "교육 영상과 교안(PPT) 내려받기", massage: "근육별 마사지 영상과 교안", sepa: "SEPA 과정 자료" };
+      const desc = { jobs: "회원 대상 강사·채용 공고", materials: "교육 영상과 교안(PPT) 내려받기", massage: "근육별 마사지 영상과 교안", sepa: "시니어운동처방학과 동문회" };
       el.innerHTML = LEADERS.map(([h, t, k]) => `<li><a href="${h}"><span class="lk">${ic("lock")}</span><b>${t}</b><small>${desc[k]}</small><i>${ic("arrow")}</i></a></li>`).join("");
     },
   };
@@ -117,12 +117,14 @@
   const lockBox = `<div class="locked"><span class="lk-big">${ic("lock", 1.7)}</span><b>리더스 회원 전용 메뉴입니다</b><p>아이디(휴대폰 번호)와 비밀번호(생년월일 6자리)로 로그인하면 볼 수 있습니다.</p><a class="btn" href="member.html?next=${encodeURIComponent(here)}">로그인하기</a></div>`;
   const empty = (what) => `<div class="lib-empty"><p>${what}을 준비하고 있습니다.</p><span>자료가 올라오면 이곳에서 바로 보실 수 있습니다.</span></div>`;
   const kb = (n) => n > 1048576 ? (n / 1048576).toFixed(1) + "MB" : Math.max(1, Math.round(n / 1024)) + "KB";
-  const fileBtn = (it) => it.vault ? `<button type="button" class="dl" data-v="${esc(it.vault)}" data-n="${esc(it.name)}">${ic("down")}<span>교안 내려받기</span><small>${esc(it.name)} · ${kb(it.size || 0)}</small></button>` : "";
+  const oneFile = (f, label) => `<button type="button" class="dl" data-v="${esc(f.vault)}" data-n="${esc(f.name)}">${ic("down")}<span>${label}</span><small>${esc(f.name)} · ${kb(f.size || 0)}</small></button>`;
+  const fileBtn = (it, label = "교안 내려받기") => (it.vault ? oneFile(it, label) : "") + (it.files || []).map((f) => oneFile(f, label)).join("");
+  const linkify = (t) => esc(t).replace(/https?:\/\/[^\s<]+/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
   const videoBox = (u, title) => { const id = ytId(u); return id ? `<button type="button" class="vd-th" data-id="${id}" aria-label="${esc(title)} 재생"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span>${ic("play")}</span></button>` : ""; };
-  const listView = (items, what) => items.length ? `<ul class="mlist">${items.map((it) => `
+  const listView = (items, what, label) => items.length ? `<ul class="mlist">${items.map((it) => `
       <li>
         ${videoBox(it.video, it.title) ? `<div class="vd">${videoBox(it.video, it.title)}</div>` : ""}
-        <div class="mi">${it.cat ? `<small>${esc(it.cat)}</small>` : ""}<h3>${esc(it.title)}</h3>${it.date ? `<time>${esc(it.date)}</time>` : ""}${it.body ? `<p>${esc(it.body)}</p>` : ""}${fileBtn(it)}</div>
+        <div class="mi">${it.cat ? `<small>${esc(it.cat)}</small>` : ""}<h3>${esc(it.title)}</h3>${it.date ? `<time>${esc(it.date)}</time>` : ""}${it.body ? `<p>${linkify(it.body)}</p>` : ""}${fileBtn(it, label)}${it.pending ? `<span class="pending">${ic("file")} ${esc(it.pending)}</span>` : ""}</div>
       </li>`).join("")}</ul>` : empty(what);
 
   const G = {
@@ -134,8 +136,8 @@
           <span class="mc-go">${ic("arrow")}</span></button></li>`).join("")}</ul>`;
     },
     materials(el, D) { el.innerHTML = listView(D.materials || [], "교육자료"); },
-    sepa(el, D) { el.innerHTML = listView(D.sepa || [], "SEPA 자료"); },
-    jobs(el, D) { el.innerHTML = listView(D.jobs || [], "채용정보"); },
+    sepa(el, D) { el.innerHTML = listView(D.sepa || [], "SEPA 자료", "자료 내려받기"); },
+    jobs(el, D) { el.innerHTML = listView(D.jobs || [], "채용정보", "첨부파일 내려받기"); },
   };
   const gate = $("[data-gate]");
   if (gate && AUTH) {
@@ -159,10 +161,10 @@
       dlg.addEventListener("click", (e) => { if (e.target === dlg) close(); });
       addEventListener("keydown", (e) => { if (e.key === "Escape" && !dlg.hidden) close(); });
     }
-    const vid = ytId(m.video);
+    const vids = [m.video, ...(m.videos || [])].map(ytId).filter(Boolean), vid = vids[0];
     $(".md-body", dlg).innerHTML = `
       <div class="md-media">${vid
-        ? `<iframe src="https://www.youtube-nocookie.com/embed/${vid}?rel=0" title="${esc(m.name)} 영상" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+        ? vids.map((v, i) => `<iframe src="https://www.youtube-nocookie.com/embed/${v}?rel=0" title="${esc(m.name)} 영상 ${i + 1}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`).join("")
         : `<img src="assets/img/muscle/${esc(m.id)}.webp" alt="${esc(m.name)} 위치">`}</div>
       <div class="md-info">
         <small>${esc(m.area)}</small>
